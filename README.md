@@ -159,6 +159,7 @@ It's a great way to learn.
 
 #### Build your own `Distributed Systems`
 
+* [**Go**: _MIT 6.5840 Distributed Systems: build Raft and a fault-tolerant key/value store from scratch_](https://pdos.csail.mit.edu/6.824/)
 * [**Java**: _Building Your Own Kafka-like System From Scratch: A Step-by-Step Guide_](https://github.com/buildthingsuseful/build-your-own-kafka)
 
 #### Build your own `Docker`
