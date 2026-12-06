@@ -160,6 +160,7 @@ It's a great way to learn.
 #### Build your own `Distributed Systems`
 
 * [**Java**: _Building Your Own Kafka-like System From Scratch: A Step-by-Step Guide_](https://github.com/buildthingsuseful/build-your-own-kafka)
+* [**Rust**: _Distributed Systems in Rust: Raft and Percolator_](https://github.com/pingcap/talent-plan/tree/master/courses/dss)
 
 #### Build your own `Docker`
 
