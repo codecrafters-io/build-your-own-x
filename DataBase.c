@@ -4,21 +4,16 @@
 #include <string.h>
 #include <sys/types.h>
 #include <stdint.h>
-// Structure for Input from KeyBoard
+//####################Structures#################################
+// ****INPUT*********
 typedef struct
 {
   char *buffer;
   size_t buffer_length; // un signed
   ssize_t input_length;
 } InputBuffer;
-// execution representation
-typedef enum
-{
-  EXECUTE_SUCCESS,
-  EXECUTE_TABLE_FULL
-} ExecuteResult;
 
-// Row in the table
+//********Row in the table***************
 #define coloumn_username_size 32
 #define column_email_size 255
 typedef struct
@@ -27,13 +22,21 @@ typedef struct
   char username[coloumn_username_size+1];
   char email[column_email_size+1];
 } Row;
-// stuctute of enum type to represent "." cmds success and failure
+
+//*********execution representation**********
+typedef enum
+{
+  EXECUTE_SUCCESS,
+  EXECUTE_TABLE_FULL
+} ExecuteResult;
+
+//********stuctute of enum type to represent "." cmds success and failure*******
 typedef enum
 {
   META_COMMAND_SUCCESS,
   META_COMMAND_UNRECOGNIZED_COMMAND
 } MetaCommandresult;
-// structure of enum type to represent query success and failure
+//*********structure of enum type to represent query success and failure**********
 typedef enum
 {
   PREPARE_SUCCESS,
@@ -43,23 +46,31 @@ typedef enum
   PREPARE_NEGATIVE_ID
 
 } PreparedResult;
-// structure of enum type to represent the query types
+//***********structure of enum type to represent the query types***********
 typedef enum
 {
   STATEMENT_INSERT,
   STATEMENT_SELECT
 } StatementType;
 
-// structure of enum type to represent the query type
+//**********structure of enum type to represent the query type*************
 typedef struct
 {
   StatementType type;
   Row row_to_insert;
 } Statement;
+//********structure of Table**********
+typedef struct
+{
+  uint32_t num_rows;
+  void *pages[table_max_pages];
+} Table;
 
-// fuction to return size of attributes of struct type
+//############################END########################################
+
+//------fuction to return size of attributes of struct type----------
 #define size_Of_Attribute(Struct, Attribute) sizeof(((Struct *)0)->Attribute)
-// sizes of attributes
+//*************sizes of attributes*******************
 const uint32_t size_of_id = size_Of_Attribute(Row, id);
 const uint32_t size_of_username = size_Of_Attribute(Row, username);
 const uint32_t size_of_email = size_Of_Attribute(Row, email);
@@ -67,8 +78,8 @@ const uint32_t offset_id = 0;
 const uint32_t offset_username = offset_id + size_of_id;
 const uint32_t offset_email = offset_username + size_of_username;
 const uint32_t Row_size = size_of_id + size_of_username + size_of_email;
-
-// serialization and deserialization
+//#####################################################
+//-------serialization and deserialization----------
 void seriliaze_row(Row *source, void *dest)
 {
   memcpy(dest + offset_id, &(source->id), size_of_id);
@@ -82,24 +93,22 @@ void deserialize_row(void *source, Row *dest)
   memcpy(&(dest->username), source + offset_username, size_of_username);
   memcpy(&(dest->email), source + offset_email, size_of_email);
 }
-// freeing memory
+//###################################################
+//--------freeing memory------------
 void close_input_buffer(InputBuffer *input_buffer)
 {
   free(input_buffer->buffer);
   free(input_buffer);
 }
-// Table consists of multiple pages init multiple rows
+//--------------------------------------
+//*************Table consists of multiple pages init multiple rows*****************
 const uint32_t page_size = 4096;
 #define table_max_pages 100
 const uint32_t Rows_per_page = page_size / Row_size;
 const uint32_t TABLE_MAX_ROWS = Rows_per_page * table_max_pages;
+//*************************************
 
-typedef struct
-{
-  uint32_t num_rows;
-  void *pages[table_max_pages];
-} Table;
-
+//--------returns slot for Row in memory-------------
 void *row_slot(Table *table, uint32_t row_num)
 {
   uint32_t page_num = row_num / Rows_per_page;
@@ -112,7 +121,8 @@ void *row_slot(Table *table, uint32_t row_num)
   uint32_t byte_offset = row_offset * Row_size;
   return page + byte_offset;
 }
-// function to to identify meta commands
+//--------------------------------------------------
+//----------function to identify meta commands-----------------
 MetaCommandresult do_Meta_Command(InputBuffer *input)
 {
   if (strcmp(".exit", input->buffer) == 0)
@@ -125,12 +135,15 @@ MetaCommandresult do_Meta_Command(InputBuffer *input)
     return META_COMMAND_UNRECOGNIZED_COMMAND;
   }
 }
-// printing row
+//---------------------------------------------------------------
+//------------------printing row---------------------------------
 void print_row(Row *row)
 {
   printf("(%d, %s, %s)\n", row->id, row->username, row->email);
 }
+//---------------------------------------------------------------
 
+//----------Inserting Row Into The Table-------------------------
 PreparedResult prepare_insert(Statement* statement,InputBuffer* input){
   statement->type = STATEMENT_INSERT;
   char* keyword = strtok(input->buffer," ");
@@ -152,7 +165,8 @@ PreparedResult prepare_insert(Statement* statement,InputBuffer* input){
      strcpy(statement->row_to_insert.email,email);
      return PREPARE_SUCCESS;
 }
-// function to set statement type and return success or unknoum cmd
+//----------------------------------------------------------------------
+//-----------function to set statement type and return success or unknoum cmd-------
 PreparedResult prepare_Statement(Statement *statement, InputBuffer *input)
 {
   if (strncmp("insert", input->buffer, 6) == 0)
@@ -169,8 +183,9 @@ PreparedResult prepare_Statement(Statement *statement, InputBuffer *input)
     return PREPARE_UNRECOGNIZED_STATEMENT;
   }
 }
+//----------------------------------------------------------------------------------
 
-// function which returns input_buffer with default values set like null,0,0.
+//-------function which returns input_buffer with default values set like null,0,0.------
 InputBuffer *new_input_buffer()
 {
   InputBuffer *input_buffer = malloc(sizeof(InputBuffer));
@@ -180,6 +195,9 @@ InputBuffer *new_input_buffer()
 
   return input_buffer;
 }
+//------------------------------------------------------------------------------------------
+//$$$$$$$$$$$$$$$$$$$$
+//-------Executing the INSERT statement using serize...-------------------------------------
 ExecuteResult execute_insert(Statement *statement, Table *table)
 {
   if (table->num_rows >= table_max_pages)
@@ -191,6 +209,7 @@ ExecuteResult execute_insert(Statement *statement, Table *table)
   table->num_rows += 1;
   return EXECUTE_SUCCESS;
 }
+//-------Executing the SELECT statement using serize...-------------------------------------
 ExecuteResult execute_select(Statement *statement, Table *table)
 {
   Row row;
@@ -201,7 +220,7 @@ ExecuteResult execute_select(Statement *statement, Table *table)
   }
   return EXECUTE_SUCCESS;
 }
-// fuction to execute cmds
+//----------fuction to execute cmds-----------------------------------------------------------
 ExecuteResult execute_statement(Statement *statement, Table *table)
 {
   switch (statement->type)
@@ -212,10 +231,13 @@ ExecuteResult execute_statement(Statement *statement, Table *table)
     return execute_select(statement, table);
   }
 }
-// function to print console
-void print_prompt() { printf("db > "); }
+//$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
-// function to take input
+//---------function to print console---------------
+void print_prompt() { printf("db > "); }
+//-------------------------------------------------
+
+//---------function to take input------------------
 void read_input(InputBuffer *input_buffer)
 {
   ssize_t bytes_read =
@@ -231,6 +253,9 @@ void read_input(InputBuffer *input_buffer)
   input_buffer->input_length = bytes_read - 1;
   input_buffer->buffer[bytes_read - 1] = 0;
 }
+//---------------------------------------------------
+
+//--------function to create new TABLE----------------
 Table *new_table()
 {
   Table *table = (Table *)malloc(sizeof(Table));
@@ -240,6 +265,7 @@ Table *new_table()
   }
   return table;
 }
+//----------function to Free a TABLE-------------------
 void free_table(Table *table)
 {
   for (int i = 0; table->pages[i]; i++)
@@ -248,8 +274,9 @@ void free_table(Table *table)
   }
   free(table);
 }
+//-------------------------------------------------------
 
-// main function with while loop
+//*************************main function with while loop*****************************************
 int main(int argc, char *argv[])
 {
   InputBuffer *input_buffer = new_input_buffer();
