@@ -4,6 +4,8 @@
 #include <string.h>
 #include <sys/types.h>
 #include <stdint.h>
+#include <unistd.h>
+#include <fcntl.h>
 //####################Structures#################################
 // ****INPUT*********
 typedef struct
@@ -63,9 +65,17 @@ typedef struct
 typedef struct
 {
   uint32_t num_rows;
-  void *pages[table_max_pages];
+  //void *pages[table_max_pages];
+  Pager* pager;
 } Table;
 
+//***************Pager is a Abstraction for Memory*****************
+typedef struct
+{
+int file_discription;
+uint32_t file_length;
+void *pages[table_max_pages];
+}Pager;
 //############################END########################################
 
 //------fuction to return size of attributes of struct type----------
@@ -107,16 +117,28 @@ const uint32_t page_size = 4096;
 const uint32_t Rows_per_page = page_size / Row_size;
 const uint32_t TABLE_MAX_ROWS = Rows_per_page * table_max_pages;
 //*************************************
-
+//
+void* get_page(Pager* pager,uint32_t page_num){
+  if(page_num>table_max_pages){
+     printf("Tried to fetch page number out of bounds. %d > %d\n", page_num, TABLE_MAX_PAGES);
+     exit();
+  }
+  if(pager->pages[page_num] == NULL){
+    void* pager = malloc(sizeof(page_size));
+    uint32_t num_pages = pager->file_length / page_size;
+    if(pager->file_length % page_size){
+      num_pages += 1;
+    }
+    
+    
+  }
+}
+//
 //--------returns slot for Row in memory-------------
-void *row_slot(Table *table, uint32_t row_num)
+void* row_slot(Table *table, uint32_t row_num)
 {
   uint32_t page_num = row_num / Rows_per_page;
-  void *page = table->pages[page_num];
-  if (page == NULL)
-  {
-    page = table->pages[page_num] = malloc(page_size);
-  }
+  void *page = get_page(table->pager, page_num);
   uint32_t row_offset = row_num % Rows_per_page;
   uint32_t byte_offset = row_offset * Row_size;
   return page + byte_offset;
@@ -255,14 +277,32 @@ void read_input(InputBuffer *input_buffer)
 }
 //---------------------------------------------------
 
-//--------function to create new TABLE----------------
-Table *new_table()
-{
-  Table *table = (Table *)malloc(sizeof(Table));
-  for (uint32_t i = 0; i < table_max_pages; i++)
-  {
-    table->pages[i] = NULL;
+//----------------function to open/create file------------
+Pager* pager_open(const char* filename){
+  int fd = open(filename, O_RDWR | O_CREATE, S_IRUSR | S_IWUSR);
+  if(fd==-1){
+    printf("Unable to open file\n");
+    exit();
+    off_t file_length = lseek(fd, 0, SEEK_END);
+    Pager* pager = malloc(sizeof(Pager));                                          
+    pager->file_discription  = fd;
+    pager->file_length = file_length;
+    for (uint32_t i = 0; i < table_max_pages; i++) {
+    pager->pages[i] = NULL;
   }
+    return pager;
+  }
+}
+//-----------------------------------------------------------
+
+//--------function to create new TABLE----------------
+Table *db_open(const char* filename)
+{
+  Pager *pager = pager_open(const char* filename);                       
+  uint32_t num_rows = pager->file_length / Row_size;
+  Table* table = malloc(sizeof(Table);
+  table->pager = pager;
+  table->num_rows = num_rows;
   return table;
 }
 //----------function to Free a TABLE-------------------
