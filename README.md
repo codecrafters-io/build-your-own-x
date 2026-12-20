@@ -156,6 +156,7 @@ It's a great way to learn.
 * [**Rust**: _Build your own Redis client and server_](https://tokio.rs/tokio/tutorial/setup)
 * [**Rust**: _Vector Database from Scratch_](https://skyzh.github.io/vector-db-from-scratch/)
 * [**Scala**: _A Practical Guide to Building a Cost-Based Query Planner_](https://github.com/tuannh982/query-planner-guide)
+* [**TypeScript**: _Build Your Database: a relational database in SQLite's file format, from varints to B-trees_](https://github.com/spider8/build-your-database) [macOS app]
 
 #### Build your own `Distributed Systems`
 
@@ -266,6 +267,7 @@ It's a great way to learn.
 * [**C**: _Let's code a TCP/IP stack_](http://www.saminiir.com/lets-code-tcp-ip-stack-1-ethernet-arp/)
 * [**C / Python**: _Build your own VPN/Virtual Switch_](https://github.com/peiyuanix/build-your-own-zerotier)
 * [**Ruby**: _How to build a network stack in Ruby_](https://medium.com/geckoboard-under-the-hood/how-to-build-a-network-stack-in-ruby-f73aeb1b661b)
+* [**TypeScript**: _Build Your TCP: a TCP/IP stack and an HTTP server on a simulated network_](https://github.com/spider8/build-your-tcp) [macOS app]
 
 #### Build your own `Neural Network`
 
@@ -424,6 +426,7 @@ It's a great way to learn.
 * [**Python**: _Create a Simple Python Text Editor!_](http://www.instructables.com/id/Create-a-Simple-Python-Text-Editor/)
 * [**Ruby**: _Build a Collaborative Text Editor Using Rails_](https://blog.aha.io/text-editor/)
 * [**Rust**: _Hecto: Build your own text editor in Rust_ ](https://philippflenker.com/hecto/)
+* [**TypeScript**: _Build Your Editor: a Vim-like modal editor, tested against Vim_](https://github.com/spider8/build-your-editor) [macOS app]
 
 #### Build your own `Visual Recognition System`
 
@@ -438,6 +441,7 @@ It's a great way to learn.
 
 * [**Rust**: _Let's build a browser engine_](https://limpet.net/mbrubeck/2014/08/08/toy-layout-engine-1.html)
 * [**Python**: _Browser Engineering_](https://browser.engineering)
+* [**TypeScript**: _Build Your Browser: a browser engine from the HTML tokenizer to painting, tested against WebKit_](https://github.com/spider8/build-your-browser) [macOS app]
 
 #### Build your own `Web Server`
 
