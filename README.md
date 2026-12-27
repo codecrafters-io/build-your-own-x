@@ -160,6 +160,7 @@ It's a great way to learn.
 #### Build your own `Distributed Systems`
 
 * [**Java**: _Building Your Own Kafka-like System From Scratch: A Step-by-Step Guide_](https://github.com/buildthingsuseful/build-your-own-kafka)
+* [**Python**: _Clustering by Consensus_](https://aosabook.org/en/500L/clustering-by-consensus.html)
 
 #### Build your own `Docker`
 
