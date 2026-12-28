@@ -150,7 +150,7 @@ It's a great way to learn.
 * [**Go**: _Build Your Own Redis from Scratch_](https://www.build-redis-from-scratch.dev/en/introduction)
 * [**JavaScript**: _Dagoba: an in-memory graph database_](http://aosabook.org/en/500L/dagoba-an-in-memory-graph-database.html)
 * [**Python**: _DBDB: Dog Bed Database_](http://aosabook.org/en/500L/dbdb-dog-bed-database.html)
-* [**Python**: _Write your own miniature Redis with Python_](http://charlesleifer.com/blog/building-a-simple-redis-server-with-python/)
+* [**Python**: _Build your own Redis from scratch, and talk to it with the real redis-cli_](https://iwtlp.com/blog/build-your-own-redis)
 * [**Ruby**: _Build your own fast, persistent KV store in Ruby_](https://dineshgowda.com/posts/build-your-own-persistent-kv-store/)
 * [**Rust**: _Mini-LSM: Build a Database Storage Engine in Rust_](https://skyzh.github.io/mini-lsm/)
 * [**Rust**: _Build your own Redis client and server_](https://tokio.rs/tokio/tutorial/setup)
