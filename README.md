@@ -326,6 +326,7 @@ It's a great way to learn.
 
 #### Build your own `Processor`
 
+* [**Coral**: _Gate Works: Build every logic chip from one gate_](https://maathakhulo.com/learn/gate-works)
 * [**Verilog**: _From Blinker to RISC-V_](https://github.com/BrunoLevy/learn-fpga/tree/master/FemtoRV/TUTORIALS/FROM_BLINKER_TO_RISCV)
 
 #### Build your own `Programming Language`
