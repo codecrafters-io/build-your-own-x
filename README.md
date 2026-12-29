@@ -385,7 +385,7 @@ It's a great way to learn.
 * [**JavaScript**: _Implementing a Regular Expression Engine_](https://deniskyashif.com/2019/02/17/implementing-a-regular-expression-engine/)
 * [**Perl**: _How Regexes Work_](https://perl.plover.com/Regex/article.html)
 * [**Python**: _Build Your Own Regular Expression Engines: Backtracking, NFA, DFA_](https://build-your-own.org/b2a/r0_intro)
-* [**Scala**: _No Magic: Regular Expressions_](https://rcoh.svbtle.com/no-magic-regular-expressions)
+* [**Scala**: _No Magic: Regular Expressions_](https://rcoh.me/posts/no-magic-regular-expressions/)
 
 #### Build your own `Search Engine`
 
